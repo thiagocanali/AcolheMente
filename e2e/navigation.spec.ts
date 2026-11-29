@@ -54,3 +54,14 @@ test('page has no automatic accessibility violations, overflow or runtime errors
   }
   expect(errors).toEqual([])
 })
+
+test('mobile reading text remains legible without horizontal overflow', async ({ page }) => {
+  for (const width of [320, 390, 640]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    for (const selector of ['.hero-description', '.purpose-content > p', '.steps-heading > p', '.step-card p', '.care-copy > p', '.care-list', '.closing-card p']) {
+      await expect(page.locator(selector).first()).toHaveCSS('font-size', '16px')
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+})
