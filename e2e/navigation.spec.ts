@@ -31,6 +31,15 @@ test('section navigation retains focus and supports Escape on mobile', async ({ 
   }
 })
 
+test('footer return-to-start link transfers keyboard focus to the beginning', async ({ page }) => {
+  await page.goto('/')
+  const footerLink = page.getByRole('contentinfo').getByRole('link', { name: 'AcolheMente, voltar ao início' })
+  await footerLink.focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#inicio$/)
+  await expect(page.locator('#inicio')).toBeFocused()
+})
+
 test('page has no automatic accessibility violations, overflow or runtime errors', async ({ page }, testInfo) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
