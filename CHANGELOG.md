@@ -3,6 +3,7 @@
 Mudanças relevantes do projeto serão registradas aqui.
 
 ## Unreleased
+- Melhora a legibilidade móvel com textos principais de 16px, rótulos secundários maiores e cobertura de regressão em 320, 390 e 640px.
 - Alinha o link de retorno ao início no rodapé com a navegação acessível: nome explícito para leitores de tela, transferência de foco pelo teclado e respeito a cliques modificados, com testes de componente e navegador.
 - Registra a retomada verificada de 21/11, atualiza o estado das prévias no roadmap e distingue o inventário histórico Neon do estado atual, preservando gates e decisões arquiteturais.
 - Adiciona feedback de carregamento e recuperação acessível para falhas nos módulos das prévias locais, com nova tentativa por recarga e retorno ao site institucional, sem exibir o erro técnico.
